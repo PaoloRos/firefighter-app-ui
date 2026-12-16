@@ -15,8 +15,8 @@ per-person ICS calendars. It is built from two references and one set of rules:
   root. It is the source of truth for the period, output location, shift rules,
   and which event goes to whom. When it disagrees with this skill, follow the
   guideline.
-- **Calendar reference** and **employment reference:** the files the guideline
-  names (currently `data/taschenkalendar-2026.pdf` and `data/list-users.json`).
+- **Calendar reference** and **employment reference:** the printed PDF for the
+  requested year and the local member list named in the guideline.
 
 Generating the plan is data work, not an implementation task: it needs no
 `TODO.md` entry and changes no code.
@@ -29,9 +29,7 @@ Generating the plan is data work, not an implementation task: it needs no
 2. **Read the calendar visually.** Which week a name belongs to and which day
    carries an event are shown by layout and highlighting; extracted PDF text
    scrambles both. Render the pages covering the period to PNG in the
-   scratchpad and read the images. `pdftoppm` is not installed; use PyMuPDF in a
-   scratchpad virtual environment (`python3 -m venv <scratchpad>/venv &&
-   <scratchpad>/venv/bin/pip install pymupdf`, then `page.get_pixmap(dpi=400)`).
+   scratchpad using `pdftoppm` or PyMuPDF and read the images.
    For every week (Monday–Sunday) record the names written in it; for every day
    record the highlighted events (`Übung`, `Atemschutz`, `Sitzung`,
    `Weih.-feier`, …). A week with no names has no shift.
@@ -58,11 +56,13 @@ Generating the plan is data work, not an implementation task: it needs no
      event per night: start on day D at the start time, end on day D+1 at the end
      time, with that week's names as participants. A week that straddles the
      start of the period contributes only the nights that start inside it.
+     A continuous weekend shift replaces the two overnight entries it covers.
    - **All-day events:** `all_date` true, `start_date` = `end_date`, no times.
    - **ids** are `<kind>-<yyyy-mm-dd>` (`nachtdienst-2026-10-05`,
      `uebung-2026-10-05`) and must be unique.
-   - **Summaries** are German, as printed: `Nachtdienst`, `Übung`,
-     `Atemschutz`, `Sitzung`, `Weihnachtsfeier`.
+   - **Summaries** use the German names in the guideline. Expand printed
+     abbreviations as listed there. Keep a separate row for each dated
+     occurrence, including both days of the 2027 Ausflug.
    - Include only the event kinds the guideline names; ignore holidays, moon
      phases, and other printed entries.
    - If the guideline gives no time for an event kind, ask the user. Never
@@ -74,6 +74,7 @@ Generating the plan is data work, not an implementation task: it needs no
    `PatternFill` with the listed hex on every cell of the event's row (never
    the header row); event kinds the table does not list get no fill.
    The converter ignores formatting, so colours never change the calendars.
+   Keep `Termine` active when saving so the converter reads the event rows.
    Save it where the guideline says, creating the directory.
 
 7. **Verify with the converter** from `backend/.venv`:

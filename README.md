@@ -200,6 +200,12 @@ In both cases, switch between German and Italian at any time; an explicit choice
 
 The active schedule is stored on the server until a `super_user` replaces it. Generated calendars are produced in memory per request and are never written to disk.
 
+### 2027 event plan
+
+The local 2027 workbook, `assets/year-2027/event-plan-2027.xlsx`, contains **396 events**. The converter reads the active worksheet, `Termine`. The second worksheet, `Taschenkalender`, shows the printed dates for reference. Keep `Termine` active when saving the file.
+
+Every personal calendar includes 20 evening exercises and ten morning events (09:00–10:00). The [event guideline](event-guideline.md) lists the dates, duty times and eligibility rules. After editing the workbook, upload the saved copy as a `super_user` to replace the active schedule. A full conversion should report **396 converted and 0 skipped**.
+
 ## Troubleshooting
 
 - If setup reports that `pnpm` is missing, install pnpm 11 and rerun `make setup`.
